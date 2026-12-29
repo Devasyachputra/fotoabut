@@ -1,0 +1,311 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-serif: "Playfair Display", Georgia, serif;
+  --font-hand: "Caveat", cursive;
+  --font-pixel: "VT323", "Press Start 2P", monospace;
+  --font-pixel-display: "Press Start 2P", monospace;
+  --font-display: "Syne", "Plus Jakarta Sans", sans-serif;
+
+  --color-sv-bg: #F6F5F0;
+  --color-sv-surface: #FFFFFF;
+  --color-sv-subtle: #ECEAE3;
+  --color-sv-muted: #E2DFD6;
+  --color-sv-ink: #1C1B19;
+  --color-sv-ink-2: #5E5B54;
+  --color-sv-ink-3: #8E8A81;
+  --color-sv-sage: #4A6B63;
+  --color-sv-sage-soft: #E6F0ED;
+  --color-sv-warm: #C87A53;
+  --color-sv-warm-soft: #F9ECE5;
+  --color-sv-danger: #C64B4B;
+}
+
+:root {
+  --sv-bg: #F6F5F0;
+  --sv-surface: #FFFFFF;
+  --sv-subtle: #ECEAE3;
+  --sv-muted: #E2DFD6;
+  --sv-ink: #1C1B19;
+  --sv-ink-secondary: #5E5B54;
+  --sv-ink-tertiary: #8E8A81;
+  --sv-accent: #4A6B63;
+  --sv-accent-soft: #E6F0ED;
+  --sv-warm: #C87A53;
+  --sv-warm-soft: #F9ECE5;
+  --sv-danger: #C64B4B;
+  --sv-border: rgba(28, 27, 25, 0.08);
+  --sv-border-strong: rgba(28, 27, 25, 0.16);
+
+  --sv-shadow-soft: 0 8px 28px -10px rgba(28, 27, 25, 0.08), 0 2px 6px -1px rgba(28, 27, 25, 0.04);
+  --sv-shadow-card: 0 24px 52px -14px rgba(28, 27, 25, 0.16), 0 6px 16px -3px rgba(28, 27, 25, 0.06);
+  --sv-shadow-tactile: 0 1px 2px rgba(28, 27, 25, 0.07), inset 0 1px 0 rgba(255, 255, 255, 0.75);
+
+  /* Dynamic pointer variables for 3D tilt & holographic shimmer */
+  --holo-x: 50%;
+  --holo-y: 50%;
+  --holo-angle: 128deg;
+  --holo-intensity: 0.5;
+}
+
+@layer base {
+  html {
+    min-height: 100dvh;
+    width: 100%;
+    max-width: 100%;
+    overflow-y: auto;
+    overflow-x: clip;
+    background-color: var(--sv-bg);
+    color: var(--sv-ink);
+    font-family: var(--font-sans);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    min-height: 100dvh;
+    width: 100%;
+    max-width: 100%;
+    overflow-x: clip;
+    background-color: var(--sv-bg);
+    color: var(--sv-ink);
+    font-family: var(--font-sans);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  #root {
+    min-height: 100dvh;
+    width: 100%;
+    max-width: 100%;
+    overflow-x: clip;
+  }
+
+  button,
+  [role="button"] {
+    cursor: pointer;
+    user-select: none;
+  }
+}
+
+/* Tactile Studio Surfaces */
+.tactile-card {
+  background-color: var(--sv-surface);
+  border: 1px solid var(--sv-border);
+  box-shadow: var(--sv-shadow-soft);
+}
+
+.tactile-well {
+  background-color: var(--sv-subtle);
+  border: 1px solid rgba(28, 27, 25, 0.05);
+  box-shadow: inset 0 1px 2px rgba(28, 27, 25, 0.05);
+}
+
+.tactile-pill {
+  background-color: var(--sv-surface);
+  border: 1px solid var(--sv-border);
+  box-shadow: var(--sv-shadow-tactile);
+  transition:
+    transform 140ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 140ms ease,
+    background-color 140ms ease,
+    border-color 140ms ease;
+}
+
+.tactile-pill:active:not(:disabled) {
+  transform: scale(0.975);
+}
+
+/* Custom Range Input (Tactile Minimal Slider) */
+input[type="range"].sv-range {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type="range"].sv-range::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 9999px;
+  background: transparent;
+}
+
+input[type="range"].sv-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  margin-top: -7px;
+  border-radius: 9999px;
+  background: var(--sv-surface);
+  border: 2px solid var(--sv-ink);
+  box-shadow: 0 2px 6px rgba(28, 27, 25, 0.18);
+  transition: transform 140ms cubic-bezier(0.22, 1, 0.36, 1), border-color 140ms ease;
+}
+
+input[type="range"].sv-range:active::-webkit-slider-thumb {
+  transform: scale(1.14);
+  border-color: var(--sv-accent);
+}
+
+input[type="range"].sv-range::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 9999px;
+  background: var(--sv-surface);
+  border: 2px solid var(--sv-ink);
+  box-shadow: 0 2px 6px rgba(28, 27, 25, 0.18);
+  transition: transform 140ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Holographic Foil Overlays (Rarity System) */
+@keyframes holo-ambient {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes sparkle-pulse {
+  0%,
+  100% {
+    opacity: 0.25;
+    transform: scale(0.85) rotate(0deg);
+  }
+  50% {
+    opacity: 0.9;
+    transform: scale(1.1) rotate(12deg);
+  }
+}
+
+@keyframes shutter-flash {
+  0% {
+    opacity: 0.95;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.holo-layer {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  transition: opacity 220ms ease;
+}
+
+/* Rare: Soft Celadon & Silver Sheen */
+.holo-rare {
+  background: radial-gradient(
+      circle at var(--holo-x, 50%) var(--holo-y, 50%),
+      rgba(255, 255, 255, 0.55) 0%,
+      rgba(173, 216, 235, 0.22) 34%,
+      transparent 68%
+    ),
+    linear-gradient(
+      var(--holo-angle, 128deg),
+      transparent 20%,
+      rgba(218, 239, 248, 0.32) 48%,
+      rgba(255, 255, 255, 0.45) 52%,
+      transparent 78%
+    );
+  mix-blend-mode: soft-light;
+}
+
+/* Epic: Prismatic Amethyst & Aqua Foil */
+.holo-epic {
+  background: radial-gradient(
+      circle at var(--holo-x, 50%) var(--holo-y, 50%),
+      rgba(255, 255, 255, 0.55) 0%,
+      rgba(181, 157, 255, 0.28) 32%,
+      rgba(130, 217, 232, 0.18) 58%,
+      transparent 78%
+    ),
+    repeating-linear-gradient(
+      var(--holo-angle, 128deg),
+      rgba(167, 139, 250, 0.08) 0%,
+      rgba(125, 211, 252, 0.22) 14%,
+      rgba(244, 180, 228, 0.24) 28%,
+      rgba(255, 255, 255, 0.32) 40%,
+      rgba(167, 139, 250, 0.08) 54%
+    );
+  background-size: 180% 180%;
+  animation: holo-ambient 8s ease-in-out infinite;
+  mix-blend-mode: overlay;
+}
+
+/* SSR / Secret: Full Opaline Rainbow Holographic Foil */
+.holo-ssr {
+  background: radial-gradient(
+      circle at var(--holo-x, 50%) var(--holo-y, 50%),
+      rgba(255, 255, 255, 0.7) 0%,
+      rgba(255, 232, 179, 0.28) 25%,
+      transparent 65%
+    ),
+    linear-gradient(
+      var(--holo-angle, 128deg),
+      rgba(255, 179, 198, 0.34) 0%,
+      rgba(255, 226, 158, 0.34) 18%,
+      rgba(176, 242, 194, 0.34) 36%,
+      rgba(166, 225, 250, 0.38) 54%,
+      rgba(203, 178, 255, 0.36) 72%,
+      rgba(255, 186, 218, 0.34) 90%,
+      rgba(255, 234, 176, 0.32) 100%
+    );
+  background-size: 220% 220%;
+  animation: holo-ambient 6s ease-in-out infinite;
+  mix-blend-mode: overlay;
+}
+
+.holo-ssr-glint {
+  background: linear-gradient(
+    calc(var(--holo-angle, 128deg) + 45deg),
+    transparent 35%,
+    rgba(255, 255, 255, 0.42) 49%,
+    rgba(255, 248, 220, 0.55) 51%,
+    transparent 65%
+  );
+  mix-blend-mode: soft-light;
+}
+
+/* Scrollbar Utilities */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.thin-scrollbar::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+.thin-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.thin-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(28, 27, 25, 0.14);
+  border-radius: 9999px;
+}
+
+.thin-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(28, 27, 25, 0.25);
+}
+
+/* Safe area padding for mobile bottom bars */
+.pb-safe {
+  padding-bottom: max(0.875rem, env(safe-area-inset-bottom));
+}
+
+.pt-safe {
+  padding-top: max(0.75rem, env(safe-area-inset-top));
+}
